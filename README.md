@@ -245,9 +245,6 @@ See the [Actions tab](https://github.com/yatharth10-coder/Password-Strength-Anal
 - Entropy is an idealized estimate, and rule-based scores cannot detect every predictable human-created password or guarantee resistance to guessing.
 - This is an educational tool, not a production authentication service or password manager.
 
-## Tutorial reference
-
-The original design is inspired by the [Python cybersecurity password checking tutorial](https://www.youtube.com/watch?v=h3hlku6EhFI). The implementation extends the supplied tutorial transcript's length, entropy, rule-based scoring, and common-password checking concepts with an independent Python engine, pattern checks, generation, multiple interfaces, and automated tests.
 
 ## Author
 
