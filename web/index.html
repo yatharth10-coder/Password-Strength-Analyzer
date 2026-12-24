@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Password Strength Analyzer</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">◆</span><span>Password Strength Analyzer</span></div>
+  <div class="local"><span class="status-dot"></span> Local Python engine</div>
+</header>
+<main>
+  <div class="intro">
+    <h1>Evaluate password strength.</h1>
+    <p>Analyze a sample password, identify predictable patterns, and generate a stronger alternative.</p>
+    <p class="privacy">Local demo only · No password history, remote requests or analytics.</p>
+  </div>
+  <div class="workspace">
+    <section class="panel analysis-panel" aria-labelledby="analyze-title">
+      <div class="panel-heading"><h2 id="analyze-title">Password analysis</h2><span class="tag">LIVE</span></div>
+      <label for="password">Sample password</label>
+      <div class="input-group">
+        <input id="password" type="password" placeholder="Enter a sample password" maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button id="toggle" class="quiet" type="button" aria-pressed="false">Show</button>
+        <button id="clear" class="quiet" type="button">Clear</button>
+      </div>
+      <div class="sample-actions">
+        <span>Try an example:</span>
+        <button class="chip" type="button" data-example="admin">Weak</button>
+        <button class="chip" type="button" data-example="T0day-demo!">Moderate</button>
+        <button class="chip" type="button" data-example="g8V$rx#5D!2mPw^7nQz@">Very strong</button>
+      </div>
+      <div id="assessment" class="assessment" data-level="empty" aria-live="polite">
+        <div class="score-heading">
+          <div><span class="muted">Strength verdict</span><h3 id="verdict">Not analyzed</h3></div>
+          <div class="score-value"><span id="score">0</span><span class="muted"> / 100</span></div>
+        </div>
+        <progress id="meter" max="100" value="0" aria-label="Strength score"></progress>
+        <div class="thresholds"><span>Weak</span><span>Moderate</span><span>Strong</span><span>Very strong</span></div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>Length</span><strong id="length">0</strong><small>characters</small></div>
+        <div class="metric"><span>Entropy</span><strong id="entropy">0.00</strong><small>idealized bits</small></div>
+        <div class="metric"><span>Unique characters</span><strong id="unique">0</strong><small id="diversity">0% diversity</small></div>
+        <div class="metric"><span>Alphabet size</span><strong id="pool">0</strong><small>estimated pool</small></div>
+      </div>
+      <details class="score-details">
+        <summary>How the score is calculated</summary>
+        <div class="breakdown">
+          <span>Length points</span><strong id="length-points">0 / 40</strong>
+          <span>Complexity points</span><strong id="complexity-points">0 / 40</strong>
+          <span>Entropy points</span><strong id="entropy-points">0 / 20</strong>
+          <span>Pattern / length deductions</span><strong id="deductions">−0</strong>
+        </div>
+        <p id="entropy-note" class="fineprint"></p>
+      </details>
+      <p id="analysis-error" class="error" role="alert" hidden></p>
+    </section>
+    <section class="panel generator-panel" aria-labelledby="generator-title">
+      <div class="panel-heading"><h2 id="generator-title">Secure generator</h2></div>
+      <p class="muted">Generate random passwords using Python's <code>secrets</code> module.</p>
+      <div class="range-heading"><label for="generator-length">Password length</label><output id="length-output" for="generator-length">24</output></div>
+      <input id="generator-length" type="range" min="16" max="128" value="24">
+      <div class="range-labels"><span>16</span><span>128</span></div>
+      <fieldset>
+        <legend>Character groups</legend>
+        <label class="option"><input id="lowercase" type="checkbox" checked><span>Lowercase</span><code>a–z</code></label>
+        <label class="option"><input id="uppercase" type="checkbox" checked><span>Uppercase</span><code>A–Z</code></label>
+        <label class="option"><input id="digits" type="checkbox" checked><span>Numbers</span><code>0–9</code></label>
+        <label class="option"><input id="symbols" type="checkbox" checked><span>Symbols</span><code>!@#</code></label>
+      </fieldset>
+      <button class="primary" id="generate" type="button">Generate password</button>
+      <div class="generated-box"><label for="generated">Generated password</label><textarea id="generated" readonly rows="3" placeholder="Your generated password appears here" spellcheck="false"></textarea></div>
+      <div class="generator-actions"><button id="copy" class="secondary" type="button" disabled>Copy</button><button id="use" class="secondary" type="button" disabled>Analyze password</button></div>
+      <p id="generator-status" class="fineprint" role="status"></p>
+    </section>
+    <section class="panel" aria-labelledby="checks-title">
+      <div class="panel-heading"><h2 id="checks-title">Security checks</h2><span id="check-count" class="muted">0 / 8 passed</span></div>
+      <ul class="checks" id="checks"></ul>
+    </section>
+    <section class="panel" aria-labelledby="findings-title">
+      <div class="panel-heading"><h2 id="findings-title">Findings &amp; recommendations</h2></div>
+      <div id="findings" class="findings"></div>
+      <h3 class="small-title">Recommended actions</h3>
+      <ul id="recommendations" class="recommendations"></ul>
+    </section>
+  </div>
+  <footer><span>Python 3 · Educational security tool · No persistent password storage</span><span>Heuristic scores are not security guarantees.</span></footer>
+</main>
+</body>
+</html>
